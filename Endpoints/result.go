@@ -17,11 +17,12 @@ func Result(w http.ResponseWriter, r *http.Request){
 		return
 	  }
 	  text:=r.FormValue("text")
-	  asciiart:=asciiart.ApplyingFont(text)
+	  font:=r.FormValue("font")
+	  ascii:=asciiart.ApplyingFont(text,font)
 	  data:=struct {
 		Result string
 	  }{
-		Result: asciiart,
+		Result: ascii,
 	  }
 	  err=templates.ExecuteTemplate(w,"result.html",data)
 	  if err!=nil{

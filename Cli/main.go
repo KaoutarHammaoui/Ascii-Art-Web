@@ -9,12 +9,12 @@ import (
 )
 
 func main() {
-	if len(os.Args) != 2 {
+	if len(os.Args) != 3 {
 		fmt.Println("no enough args")
 		return
 	}
 	inputText := os.Args[1]
-
+    font:=os.Args[2]
 	if inputText == "" {
 		return
 	}
@@ -29,7 +29,6 @@ func main() {
 	if strings.ReplaceAll(inputText, "\\n", "") == "" {
 		inputText = inputText[2:]
 	}
-
-	result := asciiart.ApplyingFont(inputText)
+	result := asciiart.ApplyingFont(inputText,font)
 	fmt.Print(result)
 }

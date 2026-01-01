@@ -8,8 +8,7 @@ import (
 
 func main() {
 	http.HandleFunc("/", piscine.Home)
+	http.HandleFunc("/ascii-art",piscine.Result)
 	http.Handle("/boots/", http.StripPrefix("/boots/", http.FileServer(http.Dir("./boots/bootstrap-5.3.8-dist"))))
 	http.ListenAndServe(":8080", nil)
-
-	http.HandleFunc("/ascii-art",piscine.Result)
 }
