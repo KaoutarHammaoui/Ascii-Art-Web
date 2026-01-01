@@ -5,7 +5,10 @@ import (
 	"text/template"
 )
 
-var templates = template.Must(template.ParseFiles("templates/index.html"))
+var templates = template.Must(template.ParseFiles(
+	"templates/index.html",
+	"templates/result.html",
+))
 
 func Home(w http.ResponseWriter, r *http.Request) {
 	err := templates.ExecuteTemplate(w, "index.html", nil)
